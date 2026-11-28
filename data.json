@@ -1,0 +1,102 @@
+[
+  {
+    "id": "espresso",
+    "name": "Еспресо",
+    "category": "Класика",
+    "description": "Насичений класичний шот з щільною кремою.",
+    "volume": "30 мл",
+    "price": 55,
+    "image": "https://images.unsplash.com/photo-1777558578066-44266564ee65?auto=format&fit=crop&q=75&w=600",
+    "alt": "Еспресо, що наливається в невелику склянку"
+  },
+  {
+    "id": "americano",
+    "name": "Американо",
+    "category": "Класика",
+    "description": "Еспресо з гарячою водою: легкий і прозорий смак.",
+    "volume": "250 мл",
+    "price": 60,
+    "image": "https://images.unsplash.com/photo-1777558578066-44266564ee65?auto=format&fit=crop&q=75&w=600",
+    "alt": "Чашка американо"
+  },
+  {
+    "id": "cappuccino",
+    "name": "Капучино",
+    "category": "З молоком",
+    "description": "Ніжна молочна пінка та збалансований смак.",
+    "volume": "200 мл",
+    "price": 85,
+    "image": "https://images.unsplash.com/photo-1673568438355-6136a2034d4b?auto=format&fit=crop&q=75&w=600",
+    "alt": "Капучино з малюнком у вигляді серця на пінці"
+  },
+  {
+    "id": "flat-white",
+    "name": "Флет-уайт",
+    "category": "З молоком",
+    "description": "Подвійний еспресо з оксамитовим молоком.",
+    "volume": "180 мл",
+    "price": 95,
+    "image": "https://images.unsplash.com/photo-1673568438355-6136a2034d4b?auto=format&fit=crop&q=75&w=600",
+    "alt": "Флет-уайт у чашці"
+  },
+  {
+    "id": "latte",
+    "name": "Лате",
+    "category": "З молоком",
+    "description": "М'який, вершковий напій із латте-артом.",
+    "volume": "300 мл",
+    "price": 95,
+    "image": "https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?auto=format&fit=crop&q=75&w=600",
+    "alt": "Лате з візерунком на пінці в коричневій чашці"
+  },
+  {
+    "id": "cold-brew",
+    "name": "Колд-брю",
+    "category": "Холодні",
+    "description": "Кава холодного заварювання: м'яка, без гіркоти.",
+    "volume": "350 мл",
+    "price": 105,
+    "image": "https://images.unsplash.com/photo-1767471716700-2b3aa77b1ab6?auto=format&fit=crop&q=75&w=600",
+    "alt": "Склянка холодної кави з льодом"
+  },
+  {
+    "id": "iced-latte",
+    "name": "Айс-лате",
+    "category": "Холодні",
+    "description": "Холодна кава з молоком і льодом для спекотних днів.",
+    "volume": "400 мл",
+    "price": 110,
+    "image": "https://images.unsplash.com/photo-1767471716700-2b3aa77b1ab6?auto=format&fit=crop&q=75&w=600",
+    "alt": "Склянка айс-лате з льодом у руці"
+  },
+  {
+    "id": "raf",
+    "name": "Раф",
+    "category": "Авторські",
+    "description": "Еспресо з вершками та ванільним цукром.",
+    "volume": "250 мл",
+    "price": 110,
+    "image": "https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?auto=format&fit=crop&q=75&w=600",
+    "alt": "Раф у чашці"
+  },
+  {
+    "id": "mocha",
+    "name": "Мокко",
+    "category": "Авторські",
+    "description": "Кава з шоколадом і молочною пінкою.",
+    "volume": "300 мл",
+    "price": 115,
+    "image": "https://images.unsplash.com/photo-1671454576260-d4c55d34c08a?auto=format&fit=crop&q=75&w=600",
+    "alt": "Чашка кави на кавових зернах"
+  },
+  {
+    "id": "caramel-latte",
+    "name": "Карамельне лате",
+    "category": "Авторські",
+    "description": "Лате з домашнім карамельним сиропом.",
+    "volume": "350 мл",
+    "price": 125,
+    "image": "https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?auto=format&fit=crop&q=75&w=600",
+    "alt": "Карамельне лате в чашці"
+  }
+]

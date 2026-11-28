@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uk" class="motion-safe:scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог напоїв — KavaLab</title>
+  <meta name="description" content="Каталог напоїв KavaLab: еспресо, капучино, лате, холодна кава та авторські напої. Сортування за ціною.">
+
+  <!-- Tailwind CSS через CDN + власна палітра з трьох кольорів -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F9EBE0',      // задній фон
+              line: '#463F1A',    // обведення (і основний колір тексту)
+              chrome: '#60492C'   // шапка та футер
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="flex min-h-screen flex-col bg-brand-bg text-brand-line antialiased">
+
+  <!-- Посилання для навігації з клавіатури -->
+  <a href="#main"
+     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border-2 focus:border-brand-line focus:bg-brand-bg focus:px-4 focus:py-2">
+    Перейти до основного вмісту
+  </a>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="relative border-b-2 border-brand-line bg-brand-chrome text-brand-bg">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+
+      <!-- Логотип (ПЛЕЙСХОЛДЕР: заміни span на <img src="img/logo.svg" alt="KavaLab" class="h-12 w-12"> -->
+      <a href="index.html" aria-label="KavaLab — на головну"
+         class="shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+        <span class="block h-12 w-12 bg-fuchsia-500" role="img" aria-label="Логотип KavaLab (плейсхолдер)"></span>
+      </a>
+
+      <!-- Кнопка меню (мобільні) -->
+      <button id="menu-toggle" type="button"
+              class="rounded-md border-2 border-brand-bg p-2 md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
+              aria-controls="site-menu" aria-expanded="false" aria-label="Відкрити меню">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Меню: на мобільних випадає під шапкою, на десктопі — у рядок -->
+      <div id="site-menu"
+           class="invisible fixed inset-y-0 right-0 z-50 flex w-80 max-w-[85%] translate-x-full flex-col gap-6 overflow-y-auto
+                  border-l-2 border-brand-line bg-brand-chrome p-6 transition-[transform,visibility] duration-300 ease-out
+                  md:visible md:static md:w-auto md:max-w-none md:flex-1 md:translate-x-0 md:flex-row md:items-center md:gap-4
+                  md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:transition-none">
+
+        <!-- Заголовок бокового меню (лише мобільні) -->
+        <div class="flex items-center justify-between border-b-2 border-brand-bg/30 pb-4 md:hidden">
+          <p class="text-lg font-bold">Меню</p>
+          <button id="menu-close" type="button"
+                  class="rounded-md p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
+                  aria-label="Закрити меню">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Навігація: секції головної + каталог -->
+        <nav aria-label="Головна навігація" class="md:flex-1">
+          <ul class="flex flex-col gap-1 md:flex-row md:items-center md:justify-center md:gap-2 lg:gap-4">
+            <li>
+              <a href="menu.html" aria-current="page"
+                 class="block rounded-xl border-2 border-brand-bg bg-brand-bg px-5 py-2 text-center font-semibold text-brand-chrome
+                        hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+                Каталог
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Головна дія: конструктор напою -->
+        <a href="builder.html"
+           class="shrink-0 rounded-xl border-2 border-brand-bg bg-brand-bg px-5 py-3 text-center font-semibold text-brand-line
+                  hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg focus-visible:ring-offset-2 focus-visible:ring-offset-brand-chrome">
+          Створи свій напій
+        </a>
+      </div>
+
+      <!-- Легке затемнення фону під боковим меню (лише мобільні) -->
+      <div id="menu-backdrop" aria-hidden="true"
+           class="pointer-events-none fixed inset-0 z-40 bg-brand-line/50 opacity-0 transition-opacity duration-300 md:hidden"></div>
+    </div>
+  </header>
+
+  <!-- ===== ОСНОВНИЙ ВМІСТ ===== -->
+  <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+
+    <header class="max-w-2xl">
+      <h1 class="text-3xl font-bold sm:text-4xl">Каталог напоїв</h1>
+      <p class="mt-3 text-lg">Обери напій і відкрий його сторінку, або створи власний у конструкторі.</p>
+    </header>
+
+    <!-- Панель сортування -->
+    <section aria-label="Сортування каталогу"
+             class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-brand-line p-4">
+      <p id="catalog-count" class="font-semibold" role="status" aria-live="polite">Завантаження…</p>
+
+      <div class="flex items-center gap-3">
+        <label for="sort" class="font-semibold">Сортувати за ціною</label>
+        <select id="sort" name="sort"
+                class="rounded-lg border-2 border-brand-line bg-brand-bg px-3 py-2 focus:outline-none focus:ring-4 focus:ring-brand-chrome/40">
+          <option value="default">За замовчуванням</option>
+          <option value="asc">Від дешевших до дорожчих</option>
+          <option value="desc">Від дорожчих до дешевших</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Повідомлення про помилку завантаження -->
+    <div id="catalog-error" role="alert" hidden
+         class="mt-8 rounded-xl border-2 border-brand-line p-6">
+      <h2 class="text-xl font-bold">Не вдалося завантажити каталог</h2>
+      <p class="mt-2">Перевір з'єднання й спробуй ще раз. Якщо ти відкрив файл напряму з диска, запусти сайт через локальний сервер (наприклад, Live Server у VS Code): браузер не дозволяє <code>fetch</code> для файлів з <code>file://</code>.</p>
+      <button id="catalog-retry" type="button"
+              class="mt-4 rounded-xl border-2 border-brand-line bg-brand-chrome px-5 py-2 font-semibold text-brand-bg hover:bg-brand-bg hover:text-brand-line focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
+        Спробувати ще раз
+      </button>
+    </div>
+
+    <!-- Порожній результат -->
+    <p id="catalog-empty" hidden class="mt-8 rounded-xl border-2 border-brand-line p-6">У каталозі поки немає напоїв.</p>
+
+    <!-- Сітка карток (рендериться з data.json) -->
+    <ul id="catalog-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true"></ul>
+  </main>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="border-t-2 border-brand-line bg-brand-chrome text-brand-bg">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">
+
+      <section aria-labelledby="footer-about">
+        <h2 id="footer-about" class="text-lg font-bold">Назва сайту</h2>
+        <p class="mt-2 text-sm">Коротко про проєкт одним-двома реченнями.</p>
+      </section>
+
+      <nav aria-label="Навігація у футері">
+        <h2 class="text-lg font-bold">Розділи</h2>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="index.html"    class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Головна</a></li>
+          <li><a href="catalog.html"  class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Каталог</a></li>
+          <li><a href="about.html"    class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Про нас</a></li>
+          <li><a href="contacts.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <address class="not-italic">
+        <h2 class="text-lg font-bold">Контакти</h2>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="mailto:info@example.com" class="underline-offset-4 hover:underline">info@example.com</a></li>
+          <li><a href="tel:+380000000000" class="underline-offset-4 hover:underline">+38 (000) 000-00-00</a></li>
+        </ul>
+      </address>
+    </div>
+
+    <div class="border-t-2 border-brand-line">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-center text-sm sm:px-6 lg:px-8">
+        &copy; <time datetime="2026">2026</time> Назва сайту. Навчальний проєкт.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Каталог: завантаження data.json, рендер і сортування за ціною -->
+  <script>
+    const grid = document.getElementById('catalog-grid');
+    const countEl = document.getElementById('catalog-count');
+    const errorBox = document.getElementById('catalog-error');
+    const emptyBox = document.getElementById('catalog-empty');
+    const sortSelect = document.getElementById('sort');
+    const retryBtn = document.getElementById('catalog-retry');
+
+    let drinks = [];
+
+    // Екранування тексту з JSON перед вставкою в HTML
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+      ));
+    }
+
+    // Лише коректні записи: є id, назва та скінченна додатна ціна
+    function isValid(item) {
+      return item && item.id && item.name && Number.isFinite(item.price) && item.price > 0;
+    }
+
+    function sorted(list, mode) {
+      const copy = [...list];                       // оригінальний порядок не змінюємо
+      if (mode === 'asc')  copy.sort((a, b) => a.price - b.price);
+      if (mode === 'desc') copy.sort((a, b) => b.price - a.price);
+      return copy;
+    }
+
+    function cardHTML(d) {
+      return `
+        <li>
+          <article class="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-brand-line">
+            <img src="${esc(d.image || '')}" alt="${esc(d.alt || d.name)}" width="600" height="450" loading="lazy"
+                 class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover transition-transform duration-300 group-hover:scale-105">
+            <div class="flex flex-1 flex-col p-5">
+              <p class="w-fit rounded-lg border-2 border-brand-line px-3 py-1 text-sm font-semibold">${esc(d.category || 'Напої')}</p>
+              <h2 class="mt-3 text-xl font-semibold">
+                <a href="product.html?id=${encodeURIComponent(d.id)}"
+                   class="after:absolute after:inset-0 focus:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-chrome/60 focus-visible:after:ring-inset">${esc(d.name)}</a>
+              </h2>
+              <p class="mt-2 flex-1">${esc(d.description || '')}</p>
+              <p class="mt-4 flex items-baseline justify-between">
+                <span class="text-sm">${esc(d.volume || '')}</span>
+                <span class="text-lg font-bold">${esc(d.price)} грн</span>
+              </p>
+            </div>
+          </article>
+        </li>`;
+    }
+
+    function render() {
+      const list = sorted(drinks, sortSelect.value);
+      grid.innerHTML = list.map(cardHTML).join('');
+      grid.setAttribute('aria-busy', 'false');
+      emptyBox.hidden = list.length > 0;
+      countEl.textContent = `Напоїв: ${list.length}`;
+    }
+
+    function showError() {
+      grid.innerHTML = '';
+      grid.setAttribute('aria-busy', 'false');
+      emptyBox.hidden = true;
+      errorBox.hidden = false;
+      countEl.textContent = 'Каталог недоступний';
+    }
+
+    async function loadCatalog() {
+      errorBox.hidden = true;
+      grid.setAttribute('aria-busy', 'true');
+      countEl.textContent = 'Завантаження…';
+      try {
+        const response = await fetch('data.json');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('Невірний формат data.json');
+        drinks = data.filter(isValid);
+        render();
+      } catch (err) {
+        console.error('Помилка завантаження каталогу:', err);
+        showError();
+      }
+    }
+
+    sortSelect.addEventListener('change', render);
+    retryBtn.addEventListener('click', loadCatalog);
+    loadCatalog();
+  </script>
+
+  <!-- Перемикач мобільного меню -->
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('site-menu');
+    const backdrop = document.getElementById('menu-backdrop');
+    const closeBtn = document.getElementById('menu-close');
+    const desktop = window.matchMedia('(min-width: 768px)');
+
+    function setMenu(open) {
+      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+      menu.classList.toggle('translate-x-full', !open);
+      menu.classList.toggle('invisible', !open);
+      backdrop.classList.toggle('opacity-0', !open);
+      backdrop.classList.toggle('pointer-events-none', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+      if (open) closeBtn.focus();
+      else if (wasOpen) toggle.focus();
+    }
+
+    toggle.addEventListener('click', () => setMenu(true));
+    closeBtn.addEventListener('click', () => setMenu(false));
+    backdrop.addEventListener('click', () => setMenu(false));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    desktop.addEventListener('change', e => { if (e.matches) setMenu(false); });
+  </script>
+</body>
+</html>

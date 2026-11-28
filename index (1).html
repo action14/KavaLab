@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uk" class="motion-safe:scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KavaLab — кав'ярня з конструктором власного напою</title>
+  <meta name="description" content="KavaLab: акції, найпопулярніші напої та вакансії. Створи власний напій — обери об'єм, молоко та сиропи й одразу побач ціну.">
+
+  <!-- Swiper (слайдери) через CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <style>
+    .swiper-pagination-bullet { background: #463F1A; opacity: .35; width: .75rem; height: .75rem; }
+    .swiper-pagination-bullet-active { opacity: 1; }
+    .swiper-button-disabled { opacity: .35; cursor: default; pointer-events: none; }
+  </style>
+
+  <!-- Tailwind CSS через CDN + власна палітра з трьох кольорів -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F9EBE0',      // задній фон
+              line: '#463F1A',    // обведення (і основний колір тексту)
+              chrome: '#60492C'   // шапка та футер
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="flex min-h-screen flex-col bg-brand-bg text-brand-line antialiased">
+
+  <!-- Посилання для навігації з клавіатури -->
+  <a href="#main"
+     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border-2 focus:border-brand-line focus:bg-brand-bg focus:px-4 focus:py-2">
+    Перейти до основного вмісту
+  </a>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="relative border-b-2 border-brand-line bg-brand-chrome text-brand-bg">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+
+      <!-- Логотип (ПЛЕЙСХОЛДЕР: заміни span на <img src="img/logo.svg" alt="KavaLab" class="h-12 w-12"> -->
+      <a href="index.html" aria-label="KavaLab — на головну"
+         class="shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+        <span class="block h-12 w-12 bg-fuchsia-500" role="img" aria-label="Логотип KavaLab (плейсхолдер)"></span>
+      </a>
+
+      <!-- Кнопка меню (мобільні) -->
+      <button id="menu-toggle" type="button"
+              class="rounded-md border-2 border-brand-bg p-2 md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
+              aria-controls="site-menu" aria-expanded="false" aria-label="Відкрити меню">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Меню: на мобільних випадає під шапкою, на десктопі — у рядок -->
+      <div id="site-menu"
+           class="invisible fixed inset-y-0 right-0 z-50 flex w-80 max-w-[85%] translate-x-full flex-col gap-6 overflow-y-auto
+                  border-l-2 border-brand-line bg-brand-chrome p-6 transition-[transform,visibility] duration-300 ease-out
+                  md:visible md:static md:w-auto md:max-w-none md:flex-1 md:translate-x-0 md:flex-row md:items-center md:gap-4
+                  md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:transition-none">
+
+        <!-- Заголовок бокового меню (лише мобільні) -->
+        <div class="flex items-center justify-between border-b-2 border-brand-bg/30 pb-4 md:hidden">
+          <p class="text-lg font-bold">Меню</p>
+          <button id="menu-close" type="button"
+                  class="rounded-md p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
+                  aria-label="Закрити меню">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Навігація: секції головної + каталог -->
+        <nav aria-label="Головна навігація" class="md:flex-1">
+          <ul class="flex flex-col gap-1 md:flex-row md:items-center md:justify-center md:gap-2 lg:gap-4">
+            <li><a href="#promo" class="block rounded-md px-3 py-2 font-medium hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Акції</a></li>
+            <li><a href="#popular" class="block rounded-md px-3 py-2 font-medium hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Популярні напої</a></li>
+            <li><a href="#jobs"    class="block rounded-md px-3 py-2 font-medium hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Вакансії</a></li>
+            <li>
+              <a href="menu.html"
+                 class="block rounded-xl border-2 border-brand-bg px-5 py-2 text-center font-semibold
+                        hover:bg-brand-bg hover:text-brand-chrome focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+                Каталог
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Головна дія: конструктор напою -->
+        <a href="builder.html"
+           class="shrink-0 rounded-xl border-2 border-brand-bg bg-brand-bg px-5 py-3 text-center font-semibold text-brand-line
+                  hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg focus-visible:ring-offset-2 focus-visible:ring-offset-brand-chrome">
+          Створи свій напій
+        </a>
+      </div>
+
+      <!-- Легке затемнення фону під боковим меню (лише мобільні) -->
+      <div id="menu-backdrop" aria-hidden="true"
+           class="pointer-events-none fixed inset-0 z-40 bg-brand-line/50 opacity-0 transition-opacity duration-300 md:hidden"></div>
+    </div>
+  </header>
+
+  <!-- ===== ОСНОВНИЙ ВМІСТ ===== -->
+  <main id="main" class="mx-auto w-full max-w-6xl flex-1 space-y-16 px-4 py-10 sm:px-6 lg:px-8">
+
+    <h1 class="sr-only">KavaLab — кав'ярня з конструктором власного напою</h1>
+
+    <!-- ===== РОЗДІЛ 1: АКЦІЇ ===== -->
+    <section id="promo" aria-labelledby="promo-title" class="scroll-mt-4">
+      <h2 id="promo-title" class="text-3xl font-bold">Акції</h2>
+      <p class="mt-2 max-w-2xl">Вигідні пропозиції для постійних і нових гостей KavaLab.</p>
+
+      <div class="promo-swiper swiper mt-6 px-1 py-1" aria-label="Слайдер акцій">
+        <ul class="swiper-wrapper">
+          <li class="swiper-slide h-auto">
+            <article class="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-brand-line">
+              <img src="https://images.unsplash.com/photo-1767471716700-2b3aa77b1ab6?auto=format&fit=crop&q=75&w=600" alt="Склянка айс-лате з льодом у руці" width="600" height="450" loading="lazy"
+                   class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover">
+              <div class="flex flex-1 flex-col p-5">
+                <p class="w-fit rounded-lg border-2 border-brand-line px-3 py-1 text-sm font-bold">−15%</p>
+                <h3 class="mt-3 text-xl font-semibold">Перший власний напій</h3>
+                <p class="mt-2">Знижка на перше замовлення, створене в конструкторі напоїв.</p>
+              </div>
+            </article>
+          </li>
+          <li class="swiper-slide h-auto">
+            <article class="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-brand-line">
+              <img src="https://images.unsplash.com/photo-1777558578066-44266564ee65?auto=format&fit=crop&q=75&w=600" alt="Еспресо, що наливається в невелику склянку" width="600" height="450" loading="lazy"
+                   class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover">
+              <div class="flex flex-1 flex-col p-5">
+                <p class="w-fit rounded-lg border-2 border-brand-line px-3 py-1 text-sm font-bold">−20%</p>
+                <h3 class="mt-3 text-xl font-semibold">Ранкова кава</h3>
+                <p class="mt-2">З 7:00 до 10:00 на всі класичні напої з меню.</p>
+              </div>
+            </article>
+          </li>
+          <li class="swiper-slide h-auto">
+            <article class="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-brand-line">
+              <img src="https://images.unsplash.com/photo-1673568438355-6136a2034d4b?auto=format&fit=crop&q=75&w=600" alt="Капучино з малюнком у вигляді серця на пінці" width="600" height="450" loading="lazy"
+                   class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover">
+              <div class="flex flex-1 flex-col p-5">
+                <p class="w-fit rounded-lg border-2 border-brand-line px-3 py-1 text-sm font-bold">2 + 1</p>
+                <h3 class="mt-3 text-xl font-semibold">Кава з другом</h3>
+                <p class="mt-2">Замов два напої й отримай третій у подарунок щосереди.</p>
+              </div>
+            </article>
+          </li>
+          <li class="swiper-slide h-auto">
+            <article class="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-brand-line">
+              <img src="https://images.unsplash.com/photo-1671454576260-d4c55d34c08a?auto=format&fit=crop&q=75&w=600" alt="Чашка кави на купі кавових зерен" width="600" height="450" loading="lazy"
+                   class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover">
+              <div class="flex flex-1 flex-col p-5">
+                <p class="w-fit rounded-lg border-2 border-brand-line px-3 py-1 text-sm font-bold">−10%</p>
+                <h3 class="mt-3 text-xl font-semibold">Кава в зернах</h3>
+                <p class="mt-2">Знижка на фірмові зерна KavaLab під час замовлення з собою.</p>
+              </div>
+            </article>
+          </li>
+          <li class="swiper-slide h-auto">
+            <article class="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-brand-line">
+              <img src="https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?auto=format&fit=crop&q=75&w=600" alt="Лате з візерунком на пінці в коричневій чашці" width="600" height="450" loading="lazy"
+                   class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover">
+              <div class="flex flex-1 flex-col p-5">
+                <p class="w-fit rounded-lg border-2 border-brand-line px-3 py-1 text-sm font-bold">Подарунок</p>
+                <h3 class="mt-3 text-xl font-semibold">Печиво до лате</h3>
+                <p class="mt-2">До кожного лате в п'ятницю додаємо печиво від кондитера.</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+      <div class="mt-8 flex items-center justify-between gap-4">
+        <button type="button" class="promo-prev flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand-line hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40" aria-label="Попередня акція">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="promo-pagination swiper-pagination !static !flex !w-auto items-center gap-2"></div>
+        <button type="button" class="promo-next flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand-chrome bg-brand-chrome text-brand-bg hover:bg-brand-bg hover:text-brand-chrome focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40" aria-label="Наступна акція">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== РОЗДІЛ 2: НАЙПОПУЛЯРНІШІ НАПОЇ ===== -->
+    <section id="popular" aria-labelledby="popular-title" class="scroll-mt-4">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="popular-title" class="text-3xl font-bold">Найпопулярніші напої</h2>
+          <p class="mt-2 max-w-2xl">Те, що наші гості замовляють найчастіше. Натисни на напій, щоб відкрити його сторінку.</p>
+        </div>
+        <a href="menu.html"
+           class="rounded-xl border-2 border-brand-line px-5 py-2 font-semibold hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
+          Увесь каталог
+        </a>
+      </div>
+
+      <div class="popular-swiper swiper mt-6 px-1 py-1" aria-label="Слайдер найпопулярніших напоїв">
+      <ul class="swiper-wrapper">
+        <li class="swiper-slide h-auto">
+          <article class="group relative h-full overflow-hidden rounded-xl border-2 border-brand-line">
+            <img src="https://images.unsplash.com/photo-1777558578066-44266564ee65?auto=format&fit=crop&q=75&w=600" alt="Еспресо, що наливається в невелику склянку" width="600" height="450" loading="lazy"
+                 class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover transition-transform duration-300 group-hover:scale-105">
+            <div class="p-5">
+              <h3 class="text-xl font-semibold">
+                <a href="product.html?id=espresso" class="after:absolute after:inset-0 focus:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-chrome/60 focus-visible:after:ring-inset">Еспресо</a>
+              </h3>
+              <p class="mt-2">Насичений класичний шот з щільною кремою.</p>
+              <p class="mt-3 text-lg font-bold">від 55 грн</p>
+            </div>
+          </article>
+        </li>
+        <li class="swiper-slide h-auto">
+          <article class="group relative h-full overflow-hidden rounded-xl border-2 border-brand-line">
+            <img src="https://images.unsplash.com/photo-1673568438355-6136a2034d4b?auto=format&fit=crop&q=75&w=600" alt="Капучино з малюнком у вигляді серця на пінці" width="600" height="450" loading="lazy"
+                 class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover transition-transform duration-300 group-hover:scale-105">
+            <div class="p-5">
+              <h3 class="text-xl font-semibold">
+                <a href="product.html?id=cappuccino" class="after:absolute after:inset-0 focus:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-chrome/60 focus-visible:after:ring-inset">Капучино</a>
+              </h3>
+              <p class="mt-2">Ніжна молочна пінка та збалансований смак.</p>
+              <p class="mt-3 text-lg font-bold">від 85 грн</p>
+            </div>
+          </article>
+        </li>
+        <li class="swiper-slide h-auto">
+          <article class="group relative h-full overflow-hidden rounded-xl border-2 border-brand-line">
+            <img src="https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?auto=format&fit=crop&q=75&w=600" alt="Лате з візерунком на пінці в коричневій чашці" width="600" height="450" loading="lazy"
+                 class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover transition-transform duration-300 group-hover:scale-105">
+            <div class="p-5">
+              <h3 class="text-xl font-semibold">
+                <a href="product.html?id=latte" class="after:absolute after:inset-0 focus:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-chrome/60 focus-visible:after:ring-inset">Лате</a>
+              </h3>
+              <p class="mt-2">М'який, вершковий напій із латте-артом.</p>
+              <p class="mt-3 text-lg font-bold">від 95 грн</p>
+            </div>
+          </article>
+        </li>
+        <li class="swiper-slide h-auto">
+          <article class="group relative h-full overflow-hidden rounded-xl border-2 border-brand-line">
+            <img src="https://images.unsplash.com/photo-1767471716700-2b3aa77b1ab6?auto=format&fit=crop&q=75&w=600" alt="Склянка айс-лате з льодом у руці" width="600" height="450" loading="lazy"
+                 class="aspect-[4/3] w-full border-b-2 border-brand-line object-cover transition-transform duration-300 group-hover:scale-105">
+            <div class="p-5">
+              <h3 class="text-xl font-semibold">
+                <a href="product.html?id=iced-latte" class="after:absolute after:inset-0 focus:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-chrome/60 focus-visible:after:ring-inset">Айс-лате</a>
+              </h3>
+              <p class="mt-2">Холодна кава з молоком і льодом для спекотних днів.</p>
+              <p class="mt-3 text-lg font-bold">від 110 грн</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+      </div>
+      <div class="mt-8 flex items-center justify-between gap-4">
+        <button type="button" class="popular-prev flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand-line hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40" aria-label="Попередній напій">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="popular-pagination swiper-pagination !static !flex !w-auto items-center gap-2"></div>
+        <button type="button" class="popular-next flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand-chrome bg-brand-chrome text-brand-bg hover:bg-brand-bg hover:text-brand-chrome focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40" aria-label="Наступний напій">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== РОЗДІЛ 3: ПРОПОЗИЦІЇ ЩОДО РОБОТИ ===== -->
+    <section id="jobs" aria-labelledby="jobs-title" class="scroll-mt-4">
+      <h2 id="jobs-title" class="text-3xl font-bold">Приєднуйся до команди</h2>
+      <p class="mt-2 max-w-2xl">KavaLab шукає людей, яким подобається кава й спілкування з гостями.</p>
+
+      <div class="mt-6 grid items-center gap-6 lg:grid-cols-2">
+        <ul class="flex flex-col gap-4">
+          <li>
+            <article class="rounded-xl border-2 border-brand-line p-5">
+              <h3 class="text-xl font-semibold">Бариста</h3>
+              <p class="mt-2">Приготування напоїв, обслуговування гостей, догляд за кавомашиною. Повна зайнятість, змінний графік.</p>
+            </article>
+          </li>
+          <li>
+            <article class="rounded-xl border-2 border-brand-line p-5">
+              <h3 class="text-xl font-semibold">Бариста-стажер</h3>
+              <p class="mt-2">Навчання з нуля за підтримки наставника. Досвід не потрібен, гнучкий графік.</p>
+            </article>
+          </li>
+          <li>
+            <article class="rounded-xl border-2 border-brand-line p-5">
+              <h3 class="text-xl font-semibold">Адміністратор зміни</h3>
+              <p class="mt-2">Організація роботи залу, облік замовлень і керування командою на зміні.</p>
+            </article>
+          </li>
+          <li>
+            <a href="mailto:jobs@kavalab.example"
+               class="inline-block rounded-xl border-2 border-brand-line bg-brand-chrome px-6 py-3 font-semibold text-brand-bg hover:bg-brand-bg hover:text-brand-line focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
+              Надіслати заявку
+            </a>
+          </li>
+        </ul>
+
+        <img src="https://images.unsplash.com/photo-1766767164066-d2f4571e75d1?auto=format&fit=crop&q=75&w=900" alt="Бариста готує каву за стійкою в кав'ярні" width="900" height="675" loading="lazy"
+             class="aspect-[4/3] w-full rounded-2xl border-2 border-brand-line object-cover">
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="border-t-2 border-brand-line bg-brand-chrome text-brand-bg">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">
+
+      <section aria-labelledby="footer-about">
+        <h2 id="footer-about" class="text-lg font-bold">Назва сайту</h2>
+        <p class="mt-2 text-sm">Коротко про проєкт одним-двома реченнями.</p>
+      </section>
+
+      <nav aria-label="Навігація у футері">
+        <h2 class="text-lg font-bold">Розділи</h2>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="index.html"    class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Головна</a></li>
+          <li><a href="catalog.html"  class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Каталог</a></li>
+          <li><a href="about.html"    class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Про нас</a></li>
+          <li><a href="contacts.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <address class="not-italic">
+        <h2 class="text-lg font-bold">Контакти</h2>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="mailto:info@example.com" class="underline-offset-4 hover:underline">info@example.com</a></li>
+          <li><a href="tel:+380000000000" class="underline-offset-4 hover:underline">+38 (000) 000-00-00</a></li>
+        </ul>
+      </address>
+    </div>
+
+    <div class="border-t-2 border-brand-line">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-center text-sm sm:px-6 lg:px-8">
+        &copy; <time datetime="2026">2026</time> Назва сайту. Навчальний проєкт.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Swiper JS через CDN + ініціалізація слайдерів -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const a11yTexts = {
+      enabled: true,
+      prevSlideMessage: 'Попередній слайд',
+      nextSlideMessage: 'Наступний слайд',
+      firstSlideMessage: 'Це перший слайд',
+      lastSlideMessage: 'Це останній слайд',
+      paginationBulletMessage: 'Перейти до слайда {{index}}'
+    };
+
+    // Акції: 1 → 2 → 3 картки, автопрокрутка (вимикається при reduced-motion і при наведенні)
+    new Swiper('.promo-swiper', {
+      slidesPerView: 1.15,
+      spaceBetween: 16,
+      breakpoints: {
+        640:  { slidesPerView: 2 },
+        1024: { slidesPerView: 3, spaceBetween: 24 }
+      },
+      rewind: true,
+      speed: reduceMotion ? 0 : 400,
+      autoplay: reduceMotion ? false : { delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: false },
+      keyboard: { enabled: true },
+      navigation: { prevEl: '.promo-prev', nextEl: '.promo-next' },
+      pagination: { el: '.promo-pagination', clickable: true },
+      a11y: a11yTexts
+    });
+
+    // Найпопулярніші напої: 1 → 2 → 3 картки залежно від ширини екрана
+    new Swiper('.popular-swiper', {
+      slidesPerView: 1.15,
+      spaceBetween: 16,
+      rewind: true,
+      speed: reduceMotion ? 0 : 400,
+      keyboard: { enabled: true },
+      navigation: { prevEl: '.popular-prev', nextEl: '.popular-next' },
+      pagination: { el: '.popular-pagination', clickable: true },
+      breakpoints: {
+        640:  { slidesPerView: 2 },
+        1024: { slidesPerView: 3, spaceBetween: 24 }
+      },
+      a11y: a11yTexts
+    });
+  </script>
+
+  <!-- Перемикач мобільного меню -->
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('site-menu');
+    const backdrop = document.getElementById('menu-backdrop');
+    const closeBtn = document.getElementById('menu-close');
+    const desktop = window.matchMedia('(min-width: 768px)');
+
+    function setMenu(open) {
+      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+      menu.classList.toggle('translate-x-full', !open);
+      menu.classList.toggle('invisible', !open);
+      backdrop.classList.toggle('opacity-0', !open);
+      backdrop.classList.toggle('pointer-events-none', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+      if (open) closeBtn.focus();
+      else if (wasOpen) toggle.focus();
+    }
+
+    toggle.addEventListener('click', () => setMenu(true));
+    closeBtn.addEventListener('click', () => setMenu(false));
+    backdrop.addEventListener('click', () => setMenu(false));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    desktop.addEventListener('change', e => { if (e.matches) setMenu(false); });
+  </script>
+</body>
+</html>
