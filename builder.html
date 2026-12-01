@@ -23,6 +23,13 @@
       }
     };
   </script>
+  <style>
+    /* Сегменти схеми стакана: різняться заливкою/штрихуванням, а не лише кольором */
+    .seg-espresso { background: #463F1A; }
+    .seg-syrup    { background: repeating-linear-gradient(45deg, #60492C 0 5px, #F9EBE0 5px 8px); }
+    .seg-liquid   { background: rgba(70, 63, 26, .30); }
+    .seg-whip     { background: #F9EBE0; border-top: 2px solid #463F1A; }
+  </style>
 </head>
 
 <body class="flex min-h-screen flex-col bg-brand-bg text-brand-line antialiased">
@@ -103,14 +110,97 @@
 
     <header class="max-w-2xl">
       <h1 class="text-3xl font-bold sm:text-4xl">Створи свій напій</h1>
-      <p class="mt-3 text-lg">Обери об'єм, молоко, сиропи та добавки — ціна оновлюватиметься одразу.</p>
+      <p class="mt-3 text-lg">Обери розмір стакана, основу, молоко та добавки. Ціна рахується одразу, а кількість добавок обмежена об'ємом стакана.</p>
     </header>
 
-    <!-- Місце для конструктора напою -->
-    <section id="builder" aria-labelledby="builder-title" class="mt-8 rounded-2xl border-2 border-brand-line p-6 sm:p-10">
-      <h2 id="builder-title" class="text-2xl font-bold">Конструктор</h2>
-      <p class="mt-2">Тут з'явиться конструктор напою.</p>
-    </section>
+    <noscript>
+      <p class="mt-6 rounded-xl border-2 border-brand-line p-4">Для роботи конструктора потрібен увімкнений JavaScript.</p>
+    </noscript>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_380px] lg:items-start">
+
+      <!-- ===== Параметри напою ===== -->
+      <form id="builder-form" class="space-y-6" novalidate>
+
+        <fieldset class="rounded-2xl border-2 border-brand-line p-5">
+          <legend class="px-2 text-lg font-bold">1. Розмір стакана</legend>
+          <div id="size-options" class="grid grid-cols-3 gap-3"></div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl border-2 border-brand-line p-5">
+          <legend class="px-2 text-lg font-bold">2. Основа</legend>
+          <div id="base-options" class="grid grid-cols-2 gap-3"></div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl border-2 border-brand-line p-5">
+          <legend class="px-2 text-lg font-bold">3. Еспресо</legend>
+          <div id="shots-control"></div>
+        </fieldset>
+
+        <fieldset id="milk-fieldset" class="rounded-2xl border-2 border-brand-line p-5 transition-opacity">
+          <legend class="px-2 text-lg font-bold">4. Молоко</legend>
+          <div id="milk-options" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+          <p id="milk-note" class="mt-3 text-sm" hidden>Для американо молоко не додається: напій доливається гарячою водою.</p>
+        </fieldset>
+
+        <fieldset class="rounded-2xl border-2 border-brand-line p-5">
+          <legend class="px-2 text-lg font-bold">5. Сиропи</legend>
+          <p id="syrup-limit" class="mb-3 text-sm"></p>
+          <div id="syrup-list" class="space-y-3"></div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl border-2 border-brand-line p-5">
+          <legend class="px-2 text-lg font-bold">6. Топінги</legend>
+          <div id="topping-list" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+        </fieldset>
+      </form>
+
+      <!-- ===== Підсумок ===== -->
+      <aside aria-labelledby="summary-title" class="space-y-5 rounded-2xl border-2 border-brand-line p-6 lg:sticky lg:top-4">
+        <h2 id="summary-title" class="text-xl font-bold">Твій напій</h2>
+
+        <!-- Наповнення стакана -->
+        <div class="flex gap-5">
+          <div id="cup" class="relative flex h-56 w-28 shrink-0 flex-col-reverse overflow-hidden rounded-b-3xl rounded-t-md border-2 border-brand-line" role="img" aria-label="Схема наповнення стакана"></div>
+          <ul id="cup-legend" class="flex-1 space-y-2 self-center text-sm"></ul>
+        </div>
+
+        <!-- Ліміт добавок -->
+        <div>
+          <p class="flex justify-between text-sm font-semibold">
+            <span>Добавки (шоти, сироп, вершки)</span>
+            <span id="budget-text"></span>
+          </p>
+          <div class="mt-2 h-3 overflow-hidden rounded-full border-2 border-brand-line" aria-hidden="true">
+            <div id="budget-bar" class="h-full bg-brand-chrome transition-all"></div>
+          </div>
+          <p id="budget-hint" class="mt-2 min-h-[1.25rem] text-sm"></p>
+        </div>
+
+        <!-- Склад ціни -->
+        <ul id="price-lines" class="space-y-1 border-t-2 border-brand-line pt-4 text-sm"></ul>
+
+        <p class="flex items-baseline justify-between border-t-2 border-brand-line pt-4">
+          <span class="text-lg font-bold">Разом</span>
+          <output id="total-price" class="text-3xl font-bold" aria-live="polite">0 грн</output>
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="order-btn" type="button"
+                  class="flex-1 rounded-xl border-2 border-brand-line bg-brand-chrome px-5 py-3 font-semibold text-brand-bg hover:bg-brand-bg hover:text-brand-line focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
+            Додати до замовлення
+          </button>
+          <button id="reset-btn" type="button"
+                  class="rounded-xl border-2 border-brand-line px-5 py-3 font-semibold hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
+            Скинути
+          </button>
+        </div>
+
+        <!-- Повідомлення про зміни та результат -->
+        <p id="builder-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-semibold"></p>
+        <p id="order-result" role="status" hidden class="rounded-xl border-2 border-brand-line p-4 text-sm"></p>
+      </aside>
+    </div>
   </main>
 
   <!-- ===== ФУТЕР ===== -->
@@ -147,6 +237,326 @@
       </p>
     </div>
   </footer>
+
+  <!-- Конструктор напою -->
+  <script>
+// ======================= ЛОГІКА (без DOM) =======================
+const CFG = {
+  SHOT_ML: 30,      // об'єм одного шоту еспресо
+  PUMP_ML: 10,      // об'єм однієї порції сиропу
+  SHOT_PRICE: 25,   // доплата за кожен шот понад перший
+  PUMP_PRICE: 6,    // ціна однієї порції сиропу
+  FILL: 0.9,        // стакан наповнюється на 90% (решта: місце під пінку)
+
+  // budget — максимум мл добавок (шоти + сироп + вершки) для цього розміру
+  sizes: [
+    { id: 's', name: 'Малий',    ml: 250, price: 65, budget: 100, maxShots: 2, maxPumps: 4 },
+    { id: 'm', name: 'Середній', ml: 350, price: 80, budget: 140, maxShots: 3, maxPumps: 6 },
+    { id: 'l', name: 'Великий',  ml: 450, price: 95, budget: 180, maxShots: 4, maxPumps: 8 }
+  ],
+  bases: [
+    { id: 'milk',  name: 'Лате',     desc: 'еспресо + молоко' },
+    { id: 'water', name: 'Американо', desc: 'еспресо + вода' }
+  ],
+  milks: [
+    { id: 'cow',      name: 'Коров’яче', price: 0 },
+    { id: 'lactfree', name: 'Безлактозне',    price: 10 },
+    { id: 'oat',      name: 'Вівсяне',        price: 15 },
+    { id: 'almond',   name: 'Мигдальне',      price: 15 },
+    { id: 'coconut',  name: 'Кокосове',       price: 15 },
+    { id: 'soy',      name: 'Соєве',          price: 15 }
+  ],
+  syrups: [
+    { id: 'vanilla',   name: 'Ванільний' },
+    { id: 'caramel',   name: 'Карамельний' },
+    { id: 'hazelnut',  name: 'Лісовий горіх' },
+    { id: 'chocolate', name: 'Шоколадний' }
+  ],
+  toppings: [
+    { id: 'whip',     name: 'Збиті вершки',      price: 15, ml: 25 },
+    { id: 'cinnamon', name: 'Корична',           price: 5,  ml: 0 },
+    { id: 'crumb',    name: 'Шоколадна крихта',  price: 10, ml: 0 },
+    { id: 'drizzle',  name: 'Карамельний топінг', price: 10, ml: 0 }
+  ]
+};
+
+function newState() {
+  const syrups = {};
+  CFG.syrups.forEach(s => { syrups[s.id] = 0; });
+  return { size: 'm', base: 'milk', shots: 1, milk: 'cow', syrups, toppings: new Set() };
+}
+
+const sizeOf   = s => CFG.sizes.find(x => x.id === s.size);
+const milkOf   = s => CFG.milks.find(x => x.id === s.milk);
+const pumpsOf  = s => Object.values(s.syrups).reduce((a, b) => a + b, 0);
+const toppingMl = s => CFG.toppings.filter(t => s.toppings.has(t.id)).reduce((a, t) => a + t.ml, 0);
+const addinsMl = s => s.shots * CFG.SHOT_ML + pumpsOf(s) * CFG.PUMP_ML + toppingMl(s);
+
+// Чи можна додати ще одну одиницю: 'shot' | 'pump' | 'topping:<id>'
+function canAdd(s, key) {
+  const size = sizeOf(s);
+  const used = addinsMl(s);
+  if (key === 'shot') return s.shots < size.maxShots && used + CFG.SHOT_ML <= size.budget;
+  if (key === 'pump') return pumpsOf(s) < size.maxPumps && used + CFG.PUMP_ML <= size.budget;
+  const t = CFG.toppings.find(x => 'topping:' + x.id === key);
+  return !!t && used + t.ml <= size.budget;
+}
+
+function removeLastPump(s) {
+  for (let i = CFG.syrups.length - 1; i >= 0; i--) {
+    const id = CFG.syrups[i].id;
+    if (s.syrups[id] > 0) { s.syrups[id]--; return true; }
+  }
+  return false;
+}
+
+// Після зміни розміру «підрізає» вибір до нових лімітів. Повертає текст повідомлення або ''.
+function enforceLimits(s) {
+  const size = sizeOf(s);
+  const before = { shots: s.shots, pumps: pumpsOf(s), topping: toppingMl(s) };
+
+  if (s.shots > size.maxShots) s.shots = size.maxShots;
+  while (pumpsOf(s) > size.maxPumps) removeLastPump(s);
+
+  while (addinsMl(s) > size.budget) {
+    if (pumpsOf(s) > 0) removeLastPump(s);
+    else if (toppingMl(s) > 0) {
+      const t = CFG.toppings.find(x => s.toppings.has(x.id) && x.ml > 0);
+      s.toppings.delete(t.id);
+    } else if (s.shots > 1) s.shots--;
+    else break;
+  }
+
+  const changed = [];
+  if (s.shots !== before.shots) changed.push('шоти еспресо');
+  if (pumpsOf(s) !== before.pumps) changed.push('сироп');
+  if (toppingMl(s) !== before.topping) changed.push('збиті вершки');
+  return changed.length
+    ? `Для стакана «${size.name}» ліміт добавок ${size.budget} мл, тому зменшено: ${changed.join(', ')}.`
+    : '';
+}
+
+// Рядки складу ціни та підсумок
+function priceOf(s) {
+  const size = sizeOf(s);
+  const lines = [{ label: `Стакан «${size.name}», ${size.ml} мл`, sum: size.price }];
+
+  if (s.shots > 1) lines.push({ label: `Додатковий еспресо ×${s.shots - 1}`, sum: (s.shots - 1) * CFG.SHOT_PRICE });
+  if (s.base === 'milk') {
+    const m = milkOf(s);
+    if (m.price > 0) lines.push({ label: `Молоко: ${m.name.toLowerCase()}`, sum: m.price });
+  }
+  CFG.syrups.forEach(sy => {
+    const n = s.syrups[sy.id];
+    if (n > 0) lines.push({ label: `Сироп «${sy.name.toLowerCase()}» ×${n}`, sum: n * CFG.PUMP_PRICE });
+  });
+  CFG.toppings.forEach(t => {
+    if (s.toppings.has(t.id)) lines.push({ label: t.name, sum: t.price });
+  });
+
+  return { lines, total: lines.reduce((a, l) => a + l.sum, 0) };
+}
+
+// Розподіл об'єму в стакані (мл)
+function cupVolumes(s) {
+  const size = sizeOf(s);
+  const espresso = s.shots * CFG.SHOT_ML;
+  const syrup = pumpsOf(s) * CFG.PUMP_ML;
+  const whip = toppingMl(s);
+  const liquid = Math.max(0, Math.round(size.ml * CFG.FILL) - espresso - syrup - whip);
+  return { espresso, syrup, liquid, whip, capacity: size.ml };
+}
+
+function describe(s) {
+  const size = sizeOf(s);
+  const base = CFG.bases.find(b => b.id === s.base);
+  const parts = [`${base.name}, ${size.name.toLowerCase()} (${size.ml} мл)`, `еспресо ×${s.shots}`];
+  if (s.base === 'milk') parts.push(`молоко: ${milkOf(s).name.toLowerCase()}`);
+  CFG.syrups.forEach(sy => { if (s.syrups[sy.id] > 0) parts.push(`сироп «${sy.name.toLowerCase()}» ×${s.syrups[sy.id]}`); });
+  CFG.toppings.forEach(t => { if (s.toppings.has(t.id)) parts.push(t.name.toLowerCase()); });
+  return parts.join(', ');
+}
+// ===================== КІНЕЦЬ ЛОГІКИ =====================
+
+// ======================= ІНТЕРФЕЙС (DOM) =======================
+const $ = id => document.getElementById(id);
+const form = $('builder-form');
+let state = newState();
+
+const BTN = 'flex h-9 w-9 items-center justify-center rounded-full border-2 border-brand-line text-lg font-bold ' +
+  'hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40 ' +
+  'disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-brand-line';
+const CARD = 'block h-full rounded-xl border-2 border-brand-line p-3 text-center transition-colors ' +
+  'peer-checked:bg-brand-chrome peer-checked:text-brand-bg peer-focus-visible:ring-4 peer-focus-visible:ring-brand-chrome/40 ' +
+  'peer-disabled:cursor-not-allowed peer-disabled:opacity-40';
+
+function radioCard(name, value, title, sub) {
+  return `<label class="block cursor-pointer">
+    <input type="radio" name="${name}" value="${value}" class="peer sr-only">
+    <span class="${CARD}"><span class="block font-semibold">${title}</span><span class="block text-sm">${sub}</span></span>
+  </label>`;
+}
+
+function stepper(key, title, sub) {
+  return `<div class="flex items-center justify-between gap-3 rounded-xl border-2 border-brand-line p-3">
+    <div><p class="font-semibold">${title}</p><p class="text-sm">${sub}</p></div>
+    <div class="flex items-center gap-3">
+      <button type="button" class="${BTN}" data-action="dec" data-key="${key}" aria-label="Зменшити: ${title}">−</button>
+      <output class="w-6 text-center text-lg font-bold" data-value="${key}" aria-live="polite">0</output>
+      <button type="button" class="${BTN}" data-action="inc" data-key="${key}" aria-label="Збільшити: ${title}">+</button>
+    </div>
+  </div>`;
+}
+
+// ---- Побудова елементів керування з конфігурації ----
+$('size-options').innerHTML = CFG.sizes
+  .map(s => radioCard('size', s.id, s.name, `${s.ml} мл · від ${s.price} грн`)).join('');
+$('base-options').innerHTML = CFG.bases
+  .map(b => radioCard('base', b.id, b.name, b.desc)).join('');
+$('milk-options').innerHTML = CFG.milks
+  .map(m => radioCard('milk', m.id, m.name, m.price ? `+${m.price} грн` : 'без доплати')).join('');
+$('shots-control').innerHTML = stepper('shot', 'Шоти еспресо', `1 шот у ціні стакана, кожен наступний +${CFG.SHOT_PRICE} грн`);
+$('syrup-list').innerHTML = CFG.syrups
+  .map(sy => stepper('syrup:' + sy.id, sy.name, `+${CFG.PUMP_PRICE} грн за порцію`)).join('');
+$('topping-list').innerHTML = CFG.toppings.map(t => `
+  <label class="block cursor-pointer">
+    <input type="checkbox" name="topping" value="${t.id}" class="peer sr-only">
+    <span class="${CARD} text-left"><span class="block font-semibold">${t.name}</span>
+      <span class="block text-sm">+${t.price} грн${t.ml ? ` · ${t.ml} мл` : ''}</span></span>
+  </label>`).join('');
+
+// ---- Допоміжне ----
+function setStatus(text) { $('builder-status').textContent = text || ''; }
+function hideOrder() { $('order-result').hidden = true; }
+
+function segment(cls, ml, capacity) {
+  return ml > 0 ? `<div class="${cls} transition-all motion-reduce:transition-none" style="height:${(ml / capacity * 100).toFixed(1)}%"></div>` : '';
+}
+
+function legendItem(cls, label, ml) {
+  return `<li class="flex items-center gap-2"><span class="inline-block h-4 w-4 shrink-0 rounded-sm border-2 border-brand-line ${cls}"></span>
+    <span class="flex-1">${label}</span><span class="font-semibold">${ml} мл</span></li>`;
+}
+
+// ---- Оновлення всього інтерфейсу з state ----
+function update() {
+  const size = sizeOf(state);
+  const used = addinsMl(state);
+
+  // перемикачі
+  form.querySelectorAll('input[type=radio]').forEach(r => { r.checked = state[r.name] === r.value; });
+  form.querySelectorAll('input[name=topping]').forEach(c => {
+    c.checked = state.toppings.has(c.value);
+    c.disabled = !c.checked && !canAdd(state, 'topping:' + c.value);
+  });
+
+  // молоко недоступне для американо
+  const water = state.base === 'water';
+  $('milk-fieldset').disabled = water;
+  $('milk-fieldset').classList.toggle('opacity-50', water);
+  $('milk-note').hidden = !water;
+
+  // лічильники
+  const shotsEl = form.querySelector('[data-value="shot"]');
+  shotsEl.textContent = state.shots;
+  form.querySelector('[data-action="dec"][data-key="shot"]').disabled = state.shots <= 1;
+  form.querySelector('[data-action="inc"][data-key="shot"]').disabled = !canAdd(state, 'shot');
+
+  CFG.syrups.forEach(sy => {
+    const key = 'syrup:' + sy.id;
+    form.querySelector(`[data-value="${key}"]`).textContent = state.syrups[sy.id];
+    form.querySelector(`[data-action="dec"][data-key="${key}"]`).disabled = state.syrups[sy.id] <= 0;
+    form.querySelector(`[data-action="inc"][data-key="${key}"]`).disabled = !canAdd(state, 'pump');
+  });
+  $('syrup-limit').textContent =
+    `Порцій сиропу: ${pumpsOf(state)} з ${size.maxPumps} (для стакана ${size.ml} мл).`;
+
+  // ліміт добавок
+  $('budget-text').textContent = `${used} / ${size.budget} мл`;
+  $('budget-bar').style.width = Math.min(100, used / size.budget * 100) + '%';
+  const nothingLeft = !canAdd(state, 'shot') && !canAdd(state, 'pump');
+  $('budget-hint').textContent = nothingLeft
+    ? `Ліміт досягнуто: для стакана ${size.ml} мл можна додати не більше ${size.budget} мл добавок. Обери більший розмір, щоб додати ще.`
+    : '';
+
+  // схема стакана
+  const v = cupVolumes(state);
+  $('cup').innerHTML =
+    segment('seg-espresso', v.espresso, v.capacity) +
+    segment('seg-syrup', v.syrup, v.capacity) +
+    segment('seg-liquid', v.liquid, v.capacity) +
+    segment('seg-whip', v.whip, v.capacity);
+  $('cup').setAttribute('aria-label',
+    `Стакан ${v.capacity} мл: еспресо ${v.espresso} мл, сироп ${v.syrup} мл, ${water ? 'вода' : 'молоко'} ${v.liquid} мл, вершки ${v.whip} мл`);
+  $('cup-legend').innerHTML =
+    legendItem('seg-espresso', 'Еспресо', v.espresso) +
+    (v.syrup ? legendItem('seg-syrup', 'Сироп', v.syrup) : '') +
+    legendItem('seg-liquid', water ? 'Вода' : 'Молоко', v.liquid) +
+    (v.whip ? legendItem('seg-whip', 'Вершки', v.whip) : '');
+
+  // ціна
+  const p = priceOf(state);
+  $('price-lines').innerHTML = p.lines
+    .map(l => `<li class="flex justify-between gap-3"><span>${l.label}</span><span class="font-semibold">${l.sum} грн</span></li>`).join('');
+  $('total-price').textContent = `${p.total} грн`;
+}
+
+// ---- Події ----
+form.addEventListener('change', e => {
+  const t = e.target;
+  setStatus(''); hideOrder();
+
+  if (t.name === 'size') {
+    state.size = t.value;
+    setStatus(enforceLimits(state));
+  } else if (t.name === 'base') {
+    state.base = t.value;
+  } else if (t.name === 'milk') {
+    state.milk = t.value;
+  } else if (t.name === 'topping') {
+    if (t.checked && !canAdd(state, 'topping:' + t.value)) {
+      setStatus('Не вистачає місця в стакані для цього топінга.');
+    } else if (t.checked) state.toppings.add(t.value);
+    else state.toppings.delete(t.value);
+  }
+  update();
+});
+
+form.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn || btn.disabled) return;
+  setStatus(''); hideOrder();
+
+  const inc = btn.dataset.action === 'inc';
+  const key = btn.dataset.key;
+
+  if (key === 'shot') {
+    if (inc && canAdd(state, 'shot')) state.shots++;
+    else if (!inc && state.shots > 1) state.shots--;
+  } else {
+    const id = key.split(':')[1];
+    if (inc && canAdd(state, 'pump')) state.syrups[id]++;
+    else if (!inc && state.syrups[id] > 0) state.syrups[id]--;
+  }
+  update();
+});
+
+$('reset-btn').addEventListener('click', () => {
+  state = newState();
+  setStatus('Параметри скинуто.'); hideOrder();
+  update();
+});
+
+// Демонстраційне «замовлення» (без сервера й оплати)
+$('order-btn').addEventListener('click', () => {
+  const out = $('order-result');
+  out.textContent = `Додано до замовлення (демо): ${describe(state)}. До сплати: ${priceOf(state).total} грн.`;
+  out.hidden = false;
+  setStatus('');
+});
+
+update();
+  </script>
 
   <!-- Перемикач мобільного меню -->
   <script>
