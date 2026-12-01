@@ -115,7 +115,6 @@
         <label for="sort" class="font-semibold">Сортувати за ціною</label>
         <select id="sort" name="sort"
                 class="rounded-lg border-2 border-brand-line bg-brand-bg px-3 py-2 focus:outline-none focus:ring-4 focus:ring-brand-chrome/40">
-          <option value="default">За замовчуванням</option>
           <option value="asc">Від дешевших до дорожчих</option>
           <option value="desc">Від дорожчих до дешевших</option>
         </select>
@@ -198,10 +197,10 @@
       return item && item.id && item.name && Number.isFinite(item.price) && item.price > 0;
     }
 
+    // За замовчуванням (і для "asc") — від дешевших до дорожчих
     function sorted(list, mode) {
       const copy = [...list];                       // оригінальний порядок не змінюємо
-      if (mode === 'asc')  copy.sort((a, b) => a.price - b.price);
-      if (mode === 'desc') copy.sort((a, b) => b.price - a.price);
+      copy.sort((a, b) => (mode === 'desc' ? b.price - a.price : a.price - b.price));
       return copy;
     }
 
