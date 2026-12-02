@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk" class="motion-safe:scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти — KavaLab</title>
+  <meta name="description" content="Контакти KavaLab: адреса, телефон, години роботи та форма зворотного зв'язку.">
+
+  <!-- Tailwind CSS через CDN + власна палітра з трьох кольорів -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F9EBE0',      // задній фон
+              line: '#463F1A',    // обведення (і основний колір тексту)
+              chrome: '#60492C'   // шапка та футер
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="flex min-h-screen flex-col bg-brand-bg text-brand-line antialiased">
+
+  <!-- Посилання для навігації з клавіатури -->
+  <a href="#main"
+     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border-2 focus:border-brand-line focus:bg-brand-bg focus:px-4 focus:py-2">
+    Перейти до основного вмісту
+  </a>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="relative border-b-2 border-brand-line bg-brand-chrome text-brand-bg">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+
+      <!-- Логотип (ПЛЕЙСХОЛДЕР: заміни span на <img src="img/logo.svg" alt="KavaLab" class="h-12 w-12"> -->
+      <a href="index.html" aria-label="KavaLab — на головну"
+         class="shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+        <span class="block h-12 w-12 bg-fuchsia-500" role="img" aria-label="Логотип KavaLab (плейсхолдер)"></span>
+      </a>
+
+      <!-- Кнопка меню (мобільні) -->
+      <button id="menu-toggle" type="button"
+              class="rounded-md border-2 border-brand-bg p-2 md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
+              aria-controls="site-menu" aria-expanded="false" aria-label="Відкрити меню">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Меню: на мобільних випадає під шапкою, на десктопі — у рядок -->
+      <div id="site-menu"
+           class="invisible fixed inset-y-0 right-0 z-50 flex w-80 max-w-[85%] translate-x-full flex-col gap-6 overflow-y-auto
+                  border-l-2 border-brand-line bg-brand-chrome p-6 transition-[transform,visibility] duration-300 ease-out
+                  md:visible md:static md:w-auto md:max-w-none md:flex-1 md:translate-x-0 md:flex-row md:items-center md:gap-4
+                  md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:transition-none">
+
+        <!-- Заголовок бокового меню (лише мобільні) -->
+        <div class="flex items-center justify-between border-b-2 border-brand-bg/30 pb-4 md:hidden">
+          <p class="text-lg font-bold">Меню</p>
+          <button id="menu-close" type="button"
+                  class="rounded-md p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
+                  aria-label="Закрити меню">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Навігація: секції головної + каталог -->
+        <nav aria-label="Головна навігація" class="md:flex-1">
+          <ul class="flex flex-col gap-1 md:flex-row md:items-center md:justify-center md:gap-2 lg:gap-4">
+            <li>
+              <a href="menu.html"
+                 class="block rounded-xl border-2 border-brand-bg px-5 py-2 text-center font-semibold
+                        hover:bg-brand-bg hover:text-brand-chrome focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+                Каталог
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Головна дія: конструктор напою -->
+        <a href="builder.html"
+           class="shrink-0 rounded-xl border-2 border-brand-bg bg-brand-bg px-5 py-3 text-center font-semibold text-brand-line
+                  hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg focus-visible:ring-offset-2 focus-visible:ring-offset-brand-chrome">
+          Створи свій напій
+        </a>
+      </div>
+
+      <!-- Легке затемнення фону під боковим меню (лише мобільні) -->
+      <div id="menu-backdrop" aria-hidden="true"
+           class="pointer-events-none fixed inset-0 z-40 bg-brand-line/50 opacity-0 transition-opacity duration-300 md:hidden"></div>
+    </div>
+  </header>
+
+  <!-- ===== ОСНОВНИЙ ВМІСТ ===== -->
+  <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+
+    <header class="max-w-2xl">
+      <h1 class="text-3xl font-bold sm:text-4xl">Контакти</h1>
+      <p class="mt-3 text-lg">Маєш питання, пропозицію або хочеш приєднатися до команди? Напиши нам, і ми відповімо найближчим часом.</p>
+    </header>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+
+      <!-- ===== Контактна інформація ===== -->
+      <section aria-labelledby="info-title" class="space-y-6 rounded-2xl border-2 border-brand-line p-6">
+        <h2 id="info-title" class="text-2xl font-bold">Як нас знайти</h2>
+
+        <address class="space-y-4 not-italic">
+          <div>
+            <p class="text-sm font-semibold">Адреса</p>
+            <p>м. Київ, вул. Прикладна, 1</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Телефон</p>
+            <p><a href="tel:+380441234567" class="underline underline-offset-4 hover:no-underline">+38 (044) 123-45-67</a></p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Електронна пошта</p>
+            <p><a href="mailto:hello@kavalab.example" class="underline underline-offset-4 hover:no-underline">hello@kavalab.example</a></p>
+          </div>
+        </address>
+
+        <div>
+          <h3 class="text-sm font-semibold">Години роботи</h3>
+          <dl class="mt-2 grid grid-cols-2 gap-y-1">
+            <dt>Пн–Пт</dt><dd class="font-semibold">07:30 – 21:00</dd>
+            <dt>Сб–Нд</dt><dd class="font-semibold">09:00 – 22:00</dd>
+          </dl>
+        </div>
+
+        <p class="text-sm">Адреса, телефон і пошта вигадані для навчального проєкту.</p>
+      </section>
+
+      <!-- ===== Форма зворотного зв'язку ===== -->
+      <section aria-labelledby="form-title" class="rounded-2xl border-2 border-brand-line p-6">
+        <h2 id="form-title" class="text-2xl font-bold">Напиши нам</h2>
+        <p class="mt-1 text-sm">Усі поля обов'язкові.</p>
+
+        <form id="contact-form" class="mt-5 space-y-5" novalidate>
+
+          <div>
+            <label for="name" class="block font-semibold">Ім'я</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="50"
+                   aria-describedby="name-error" placeholder="Олена"
+                   class="mt-1 w-full rounded-lg border-2 border-brand-line bg-brand-bg px-3 py-2 focus:outline-none focus:ring-4 focus:ring-brand-chrome/40 aria-[invalid=true]:border-dashed aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-brand-line/30">
+            <p id="name-error" class="mt-1 min-h-[1.25rem] text-sm font-semibold"></p>
+          </div>
+
+          <div>
+            <label for="email" class="block font-semibold">Електронна пошта</label>
+            <input id="email" name="email" type="email" autocomplete="email" required inputmode="email"
+                   aria-describedby="email-error" placeholder="name@example.com"
+                   class="mt-1 w-full rounded-lg border-2 border-brand-line bg-brand-bg px-3 py-2 focus:outline-none focus:ring-4 focus:ring-brand-chrome/40 aria-[invalid=true]:border-dashed aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-brand-line/30">
+            <p id="email-error" class="mt-1 min-h-[1.25rem] text-sm font-semibold"></p>
+          </div>
+
+          <div>
+            <label for="phone" class="block font-semibold">Телефон</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel"
+                   aria-describedby="phone-hint phone-error" placeholder="+38 (0XX) XXX-XX-XX"
+                   class="mt-1 w-full rounded-lg border-2 border-brand-line bg-brand-bg px-3 py-2 focus:outline-none focus:ring-4 focus:ring-brand-chrome/40 aria-[invalid=true]:border-dashed aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-brand-line/30">
+            <p id="phone-hint" class="mt-1 text-sm">Формат підставляється автоматично: +38 (0XX) XXX-XX-XX.</p>
+            <p id="phone-error" class="min-h-[1.25rem] text-sm font-semibold"></p>
+          </div>
+
+          <div>
+            <label for="message" class="block font-semibold">Повідомлення</label>
+            <textarea id="message" name="message" rows="5" required maxlength="500"
+                      aria-describedby="message-count message-error"
+                      class="mt-1 w-full rounded-lg border-2 border-brand-line bg-brand-bg px-3 py-2 focus:outline-none focus:ring-4 focus:ring-brand-chrome/40 aria-[invalid=true]:border-dashed aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-brand-line/30"></textarea>
+            <p class="mt-1 flex justify-between gap-3 text-sm">
+              <span id="message-error" class="min-h-[1.25rem] font-semibold"></span>
+              <span id="message-count">0 / 500</span>
+            </p>
+          </div>
+
+          <button type="submit"
+                  class="w-full rounded-xl border-2 border-brand-line bg-brand-chrome px-6 py-3 font-semibold text-brand-bg hover:bg-brand-bg hover:text-brand-line focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40 sm:w-auto">
+            Надіслати
+          </button>
+
+          <!-- Підсумок: помилки або успіх -->
+          <p id="form-summary" role="alert" tabindex="-1" hidden class="rounded-xl border-2 border-brand-line p-4 font-semibold focus:outline-none"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="border-t-2 border-brand-line bg-brand-chrome text-brand-bg">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">
+
+      <section aria-labelledby="footer-about">
+        <h2 id="footer-about" class="text-lg font-bold">Назва сайту</h2>
+        <p class="mt-2 text-sm">Коротко про проєкт одним-двома реченнями.</p>
+      </section>
+
+      <nav aria-label="Навігація у футері">
+        <h2 class="text-lg font-bold">Розділи</h2>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="index.html"    class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Головна</a></li>
+          <li><a href="catalog.html"  class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Каталог</a></li>
+          <li><a href="about.html"    class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Про нас</a></li>
+          <li><a href="contacts.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <address class="not-italic">
+        <h2 class="text-lg font-bold">Контакти</h2>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="mailto:info@example.com" class="underline-offset-4 hover:underline">info@example.com</a></li>
+          <li><a href="tel:+380000000000" class="underline-offset-4 hover:underline">+38 (000) 000-00-00</a></li>
+        </ul>
+      </address>
+    </div>
+
+    <div class="border-t-2 border-brand-line">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-center text-sm sm:px-6 lg:px-8">
+        &copy; <time datetime="2026">2026</time> Назва сайту. Навчальний проєкт.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Форма: валідація регулярними виразами та маска телефону -->
+  <script>
+// ======================= ВАЛІДАЦІЯ (без DOM) =======================
+const PATTERNS = {
+  name:  /^[A-Za-zА-Яа-яІіЇїЄєҐґ'’ʼ -]{2,50}$/,
+  email: /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/,
+  phone: /^\+38 \(0\d{2}\) \d{3}-\d{2}-\d{2}$/
+};
+const MESSAGE_MIN = 10;
+const MESSAGE_MAX = 500;
+
+// Маска телефону: приводить будь-який ввід до +38 (0XX) XXX-XX-XX
+function formatPhone(raw) {
+  let digits = raw.replace(/\D/g, '');
+  const hasPrefix = raw.trim().startsWith('+38');
+
+  if (hasPrefix) digits = digits.slice(2);                 // +38... вже в полі
+  else if (digits.startsWith('380')) digits = digits.slice(2); // вставлено 380XXXXXXXXX
+  else if (digits === '3' || digits === '38') digits = '';   // користувач ще вводить код країни
+
+  digits = digits.slice(0, 10);
+  if (!digits) return '';
+
+  // Дужку й роздільники додаємо лише коли є наступна цифра, щоб Backspace працював
+  let out = '+38 (' + digits.slice(0, 3);
+  if (digits.length > 3) out += ') ' + digits.slice(3, 6);
+  if (digits.length > 6) out += '-' + digits.slice(6, 8);
+  if (digits.length > 8) out += '-' + digits.slice(8, 10);
+  return out;
+}
+
+// Повертає текст помилки або '' якщо значення коректне
+function validateField(name, rawValue) {
+  const value = rawValue.trim();
+  switch (name) {
+    case 'name':
+      if (!value) return 'Вкажи ім’я.';
+      if (!PATTERNS.name.test(value)) return 'Ім’я: 2–50 літер, без цифр і спецсимволів.';
+      return '';
+    case 'email':
+      if (!value) return 'Вкажи електронну пошту.';
+      if (!PATTERNS.email.test(value)) return 'Некоректна пошта. Приклад: name@example.com.';
+      return '';
+    case 'phone':
+      if (!value) return 'Вкажи номер телефону.';
+      if (!PATTERNS.phone.test(value)) return 'Введи повний номер: +38 (0XX) XXX-XX-XX.';
+      return '';
+    case 'message':
+      if (!value) return 'Напиши повідомлення.';
+      if (value.length < MESSAGE_MIN) return `Повідомлення надто коротке: ще мінімум ${MESSAGE_MIN - value.length} симв.`;
+      if (value.length > MESSAGE_MAX) return `Повідомлення задовге: максимум ${MESSAGE_MAX} символів.`;
+      return '';
+    default:
+      return '';
+  }
+}
+// ===================== КІНЕЦЬ ВАЛІДАЦІЇ =====================
+
+const form = document.getElementById('contact-form');
+const summary = document.getElementById('form-summary');
+const fields = ['name', 'email', 'phone', 'message'];
+
+function showFieldError(name, text) {
+  const input = document.getElementById(name);
+  document.getElementById(name + '-error').textContent = text;
+  input.setAttribute('aria-invalid', text ? 'true' : 'false');
+}
+
+function checkField(name) {
+  const text = validateField(name, document.getElementById(name).value);
+  showFieldError(name, text);
+  return text === '';
+}
+
+function updateCount() {
+  const len = document.getElementById('message').value.length;
+  document.getElementById('message-count').textContent = `${len} / ${MESSAGE_MAX}`;
+}
+
+// Маска телефону під час введення
+const phoneInput = document.getElementById('phone');
+phoneInput.addEventListener('input', () => {
+  phoneInput.value = formatPhone(phoneInput.value);
+  if (phoneInput.getAttribute('aria-invalid') === 'true') checkField('phone');
+});
+
+// Перевірка при втраті фокусу; після першої помилки — одразу під час введення
+fields.forEach(name => {
+  const input = document.getElementById(name);
+  input.addEventListener('blur', () => { if (input.value || input.getAttribute('aria-invalid') === 'true') checkField(name); });
+  input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') checkField(name); });
+});
+document.getElementById('message').addEventListener('input', updateCount);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  summary.hidden = true;
+
+  const invalid = fields.filter(name => !checkField(name));
+  if (invalid.length) {
+    summary.textContent = `Виправ поля з помилками (${invalid.length}) і спробуй ще раз.`;
+    summary.hidden = false;
+    document.getElementById(invalid[0]).focus();
+    return;
+  }
+
+  // Демонстрація: сервера немає, дані нікуди не надсилаються
+  const name = document.getElementById('name').value.trim();
+  form.reset();
+  fields.forEach(f => showFieldError(f, ''));
+  updateCount();
+  summary.textContent = `Дякуємо, ${name}! Повідомлення прийнято (демо: дані нікуди не надсилались).`;
+  summary.hidden = false;
+  summary.focus();
+});
+  </script>
+
+  <!-- Перемикач мобільного меню -->
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('site-menu');
+    const backdrop = document.getElementById('menu-backdrop');
+    const closeBtn = document.getElementById('menu-close');
+    const desktop = window.matchMedia('(min-width: 768px)');
+
+    function setMenu(open) {
+      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+      menu.classList.toggle('translate-x-full', !open);
+      menu.classList.toggle('invisible', !open);
+      backdrop.classList.toggle('opacity-0', !open);
+      backdrop.classList.toggle('pointer-events-none', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+      if (open) closeBtn.focus();
+      else if (wasOpen) toggle.focus();
+    }
+
+    toggle.addEventListener('click', () => setMenu(true));
+    closeBtn.addEventListener('click', () => setMenu(false));
+    backdrop.addEventListener('click', () => setMenu(false));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    desktop.addEventListener('change', e => { if (e.matches) setMenu(false); });
+  </script>
+</body>
+</html>
