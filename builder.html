@@ -6,17 +6,53 @@
   <title>Створи свій напій — KavaLab</title>
   <meta name="description" content="Конструктор напою KavaLab: обери об'єм, молоко, сиропи та добавки й одразу побач ціну.">
 
+  <!-- Тема: застосовуємо до відображення сторінки, щоб не було спалаху -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) { /* localStorage недоступний — лишається світла тема */ }
+    })();
+  </script>
+
+  <style>
+    /* Світла тема: F9EBE0 / 463F1A / 60492C */
+    :root {
+      --c-bg: 249 235 224;
+      --c-line: 70 63 26;
+      --c-chrome: 96 73 44;
+      --c-on: 249 235 224;
+      --c-shade: 70 63 26;
+    }
+    /* Темна тема */
+    .dark {
+      --c-bg: 28 24 16;
+      --c-line: 242 226 208;
+      --c-chrome: 96 73 44;
+      --c-on: 249 235 224;
+      --c-shade: 0 0 0;
+      color-scheme: dark;
+    }
+    .dark img { filter: brightness(.9); }
+  </style>
+
   <!-- Tailwind CSS через CDN + власна палітра з трьох кольорів -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',            // темна тема вмикається класом .dark на <html>
       theme: {
         extend: {
           colors: {
+            // Кольори беруться зі змінних CSS (див. <style> нижче), тому тема перемикається одним класом
             brand: {
-              bg: '#F9EBE0',      // задній фон
-              line: '#463F1A',    // обведення (і основний колір тексту)
-              chrome: '#60492C'   // шапка та футер
+              bg:     'rgb(var(--c-bg) / <alpha-value>)',     // задній фон
+              line:   'rgb(var(--c-line) / <alpha-value>)',   // обведення та текст
+              chrome: 'rgb(var(--c-chrome) / <alpha-value>)', // шапка та футер
+              on:     'rgb(var(--c-on) / <alpha-value>)',     // текст і контури на шапці/футері
+              shade:  'rgb(var(--c-shade) / <alpha-value>)'   // затемнення під бічним меню
             }
           }
         }
@@ -25,10 +61,10 @@
   </script>
   <style>
     /* Сегменти схеми стакана: різняться заливкою/штрихуванням, а не лише кольором */
-    .seg-espresso { background: #463F1A; }
-    .seg-syrup    { background: repeating-linear-gradient(45deg, #60492C 0 5px, #F9EBE0 5px 8px); }
-    .seg-liquid   { background: rgba(70, 63, 26, .30); }
-    .seg-whip     { background: #F9EBE0; border-top: 2px solid #463F1A; }
+    .seg-espresso { background: rgb(var(--c-line)); }
+    .seg-syrup    { background: repeating-linear-gradient(45deg, rgb(var(--c-chrome)) 0 5px, rgb(var(--c-bg)) 5px 8px); }
+    .seg-liquid   { background: rgb(var(--c-line) / .30); }
+    .seg-whip     { background: rgb(var(--c-bg)); border-top: 2px solid rgb(var(--c-line)); }
   </style>
 </head>
 
@@ -41,23 +77,14 @@
   </a>
 
   <!-- ===== ШАПКА ===== -->
-  <header class="relative border-b-2 border-brand-line bg-brand-chrome text-brand-bg">
+  <header class="relative border-b-2 border-brand-line bg-brand-chrome text-brand-on">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
 
       <!-- Логотип (ПЛЕЙСХОЛДЕР: заміни span на <img src="img/logo.svg" alt="KavaLab" class="h-12 w-12"> -->
       <a href="index.html" aria-label="KavaLab — на головну"
-         class="shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+         class="shrink-0 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on">
         <span class="block h-12 w-12 bg-fuchsia-500" role="img" aria-label="Логотип KavaLab (плейсхолдер)"></span>
       </a>
-
-      <!-- Кнопка меню (мобільні) -->
-      <button id="menu-toggle" type="button"
-              class="rounded-md border-2 border-brand-bg p-2 md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
-              aria-controls="site-menu" aria-expanded="false" aria-label="Відкрити меню">
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
 
       <!-- Меню: на мобільних випадає під шапкою, на десктопі — у рядок -->
       <div id="site-menu"
@@ -67,10 +94,10 @@
                   md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:transition-none">
 
         <!-- Заголовок бокового меню (лише мобільні) -->
-        <div class="flex items-center justify-between border-b-2 border-brand-bg/30 pb-4 md:hidden">
+        <div class="flex items-center justify-between border-b-2 border-brand-on/30 pb-4 md:hidden">
           <p class="text-lg font-bold">Меню</p>
           <button id="menu-close" type="button"
-                  class="rounded-md p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg"
+                  class="rounded-md p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on"
                   aria-label="Закрити меню">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
@@ -83,8 +110,8 @@
           <ul class="flex flex-col gap-1 md:flex-row md:items-center md:justify-center md:gap-2 lg:gap-4">
             <li>
               <a href="menu.html"
-                 class="block rounded-xl border-2 border-brand-bg px-5 py-2 text-center font-semibold
-                        hover:bg-brand-bg hover:text-brand-chrome focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">
+                 class="block rounded-xl border-2 border-brand-on px-5 py-2 text-center font-semibold
+                        hover:bg-brand-on hover:text-brand-chrome focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on">
                 Каталог
               </a>
             </li>
@@ -93,15 +120,33 @@
 
         <!-- Головна дія: конструктор напою -->
         <a href="builder.html" aria-current="page"
-           class="shrink-0 rounded-xl border-2 border-brand-bg bg-brand-bg px-5 py-3 text-center font-semibold text-brand-line
-                  hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg focus-visible:ring-offset-2 focus-visible:ring-offset-brand-chrome">
+           class="shrink-0 rounded-xl border-2 border-brand-on bg-brand-on px-5 py-3 text-center font-semibold text-brand-chrome
+                  hover:bg-brand-chrome hover:text-brand-on focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on focus-visible:ring-offset-2 focus-visible:ring-offset-brand-chrome">
           Створи свій напій
         </a>
       </div>
 
       <!-- Легке затемнення фону під боковим меню (лише мобільні) -->
       <div id="menu-backdrop" aria-hidden="true"
-           class="pointer-events-none fixed inset-0 z-40 bg-brand-line/50 opacity-0 transition-opacity duration-300 md:hidden"></div>
+           class="pointer-events-none fixed inset-0 z-40 bg-brand-shade/50 opacity-0 transition-opacity duration-300 md:hidden"></div>
+      <!-- Перемикач теми + кнопка меню (мобільні) -->
+      <div class="ml-auto flex items-center gap-2 md:ml-0">
+        <button id="theme-toggle" type="button"
+                class="flex h-11 w-11 items-center justify-center rounded-md border-2 border-brand-on hover:bg-brand-on hover:text-brand-chrome focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on"
+                aria-pressed="false" aria-label="Увімкнути темну тему">
+          <!-- місяць: видно у світлій темі -->
+          <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          <!-- сонце: видно у темній темі -->
+          <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
+        </button>
+        <button id="menu-toggle" type="button"
+                class="rounded-md border-2 border-brand-on p-2 md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on"
+                aria-controls="site-menu" aria-expanded="false" aria-label="Відкрити меню">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -187,11 +232,11 @@
 
         <div class="flex flex-wrap gap-3">
           <button id="order-btn" type="button"
-                  class="flex-1 rounded-xl border-2 border-brand-line bg-brand-chrome px-5 py-3 font-semibold text-brand-bg hover:bg-brand-bg hover:text-brand-line focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
+                  class="flex-1 rounded-xl border-2 border-brand-line bg-brand-chrome px-5 py-3 font-semibold text-brand-on hover:bg-brand-bg hover:text-brand-line focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
             Додати до замовлення
           </button>
           <button id="reset-btn" type="button"
-                  class="rounded-xl border-2 border-brand-line px-5 py-3 font-semibold hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
+                  class="rounded-xl border-2 border-brand-line px-5 py-3 font-semibold hover:bg-brand-chrome hover:text-brand-on focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40">
             Скинути
           </button>
         </div>
@@ -204,20 +249,20 @@
   </main>
 
   <!-- ===== ФУТЕР ===== -->
-  <footer class="border-t-2 border-brand-line bg-brand-chrome text-brand-bg">
+  <footer class="border-t-2 border-brand-line bg-brand-chrome text-brand-on">
     <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">
 
       <section aria-labelledby="footer-about">
-        <h2 id="footer-about" class="text-lg font-bold">Назва сайту</h2>
-        <p class="mt-2 text-sm">Коротко про проєкт одним-двома реченнями.</p>
+        <h2 id="footer-about" class="text-lg font-bold">KavaLab</h2>
+        <p class="mt-2 text-sm">Ваш напій - ваш вибір.</p>
       </section>
 
       <nav aria-label="Навігація у футері">
         <h2 class="text-lg font-bold">Розділи</h2>
         <ul class="mt-2 space-y-1 text-sm">
-          <li><a href="menu.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Каталог</a></li>
-          <li><a href="index.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Про нас</a></li>
-          <li><a href="contacts.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-bg">Контакти</a></li>
+          <li><a href="menu.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on">Каталог</a></li>
+          <li><a href="index.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on">Про нас</a></li>
+          <li><a href="contacts.html" class="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on">Контакти</a></li>
         </ul>
       </nav>
 
@@ -232,7 +277,7 @@
 
     <div class="border-t-2 border-brand-line">
       <p class="mx-auto max-w-6xl px-4 py-4 text-center text-sm sm:px-6 lg:px-8">
-        &copy; <time datetime="2026">2026</time> Назва сайту. Навчальний проєкт.
+        &copy; <time datetime="2026">2026</time> KavaLab. Навчальний проєкт.
       </p>
     </div>
   </footer>
@@ -383,10 +428,10 @@ const form = $('builder-form');
 let state = newState();
 
 const BTN = 'flex h-9 w-9 items-center justify-center rounded-full border-2 border-brand-line text-lg font-bold ' +
-  'hover:bg-brand-chrome hover:text-brand-bg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40 ' +
+  'hover:bg-brand-chrome hover:text-brand-on focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-chrome/40 ' +
   'disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-brand-line';
 const CARD = 'block h-full rounded-xl border-2 border-brand-line p-3 text-center transition-colors ' +
-  'peer-checked:bg-brand-chrome peer-checked:text-brand-bg peer-focus-visible:ring-4 peer-focus-visible:ring-brand-chrome/40 ' +
+  'peer-checked:bg-brand-chrome peer-checked:text-brand-on peer-focus-visible:ring-4 peer-focus-visible:ring-brand-chrome/40 ' +
   'peer-disabled:cursor-not-allowed peer-disabled:opacity-40';
 
 function radioCard(name, value, title, sub) {
@@ -584,6 +629,24 @@ update();
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     desktop.addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+    // Перемикач теми: вибір зберігається в localStorage
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+
+    function applyTheme(theme) {
+      const dark = theme === 'dark';
+      root.classList.toggle('dark', dark);
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.setAttribute('aria-label', dark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const next = root.classList.contains('dark') ? 'light' : 'dark';
+      try { localStorage.setItem('theme', next); } catch (e) { /* без збереження */ }
+      applyTheme(next);
+    });
+    applyTheme(root.classList.contains('dark') ? 'dark' : 'light');
   </script>
 </body>
 </html>
