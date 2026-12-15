@@ -6,7 +6,7 @@
     "description": "Насичений класичний шот з щільною кремою.",
     "volume": "30 мл",
     "price": 55,
-    "image": "img/coffee1.webp",
+    "image": "img/coffee1.png",
     "alt": "Еспресо у KavaLab",
     "taste": "Насичений і терпкий, з легкою гіркотою та солодкуватим післясмаком. Дуже концентрований: його п'ють маленькими ковтками.",
     "occasions": [
@@ -24,7 +24,7 @@
     "description": "Еспресо з гарячою водою: легкий і прозорий смак.",
     "volume": "250 мл",
     "price": 60,
-    "image": "img/coffee2.webp",
+    "image": "img/coffee2.png",
     "alt": "Американо у KavaLab",
     "taste": "Легший і прозорий за еспресо: гірчинка м'яка, смак чистий, без молочної солодкості.",
     "occasions": [
@@ -42,7 +42,7 @@
     "description": "Ніжна молочна пінка та збалансований смак.",
     "volume": "200 мл",
     "price": 85,
-    "image": "img/coffee3.webp",
+    "image": "img/coffee3.png",
     "alt": "Капучино у KavaLab",
     "taste": "Збалансований: кава, тепле молоко й щільна пінка. Смак м'який, трохи солодкуватий від молока.",
     "occasions": [
@@ -60,7 +60,7 @@
     "description": "Подвійний еспресо з оксамитовим молоком.",
     "volume": "180 мл",
     "price": 95,
-    "image": "img/coffee1.webp",
+    "image": "img/coffee1.png",
     "alt": "Флет-уайт у KavaLab",
     "taste": "Інтенсивніший за капучино: більше кави, менше пінки й оксамитова текстура молока.",
     "occasions": [
@@ -78,7 +78,7 @@
     "description": "М'який, вершковий напій із латте-артом.",
     "volume": "300 мл",
     "price": 95,
-    "image": "img/coffee2.webp",
+    "image": "img/coffee2.png",
     "alt": "Лате у KavaLab",
     "taste": "Дуже м'який і вершковий: кавова нота майже ховається за молоком.",
     "occasions": [
@@ -96,7 +96,7 @@
     "description": "Кава холодного заварювання: м'яка, без гіркоти.",
     "volume": "350 мл",
     "price": 105,
-    "image": "img/coffee3.webp",
+    "image": "img/coffee3.png",
     "alt": "Колд-брю у KavaLab",
     "taste": "Гладкий і без кислинки, з нотами шоколаду та горіхів. Гіркота майже непомітна.",
     "occasions": [
@@ -114,7 +114,7 @@
     "description": "Холодна кава з молоком і льодом для спекотних днів.",
     "volume": "400 мл",
     "price": 110,
-    "image": "img/coffee1.webp",
+    "image": "img/coffee1.png",
     "alt": "Айс-лате у KavaLab",
     "taste": "Освіжаючий і м'який: холодне молоко, лід і помірна кавова нота.",
     "occasions": [
@@ -132,7 +132,7 @@
     "description": "Еспресо з вершками та ванільним цукром.",
     "volume": "250 мл",
     "price": 110,
-    "image": "img/coffee2.webp",
+    "image": "img/coffee2.png",
     "alt": "Раф у KavaLab",
     "taste": "Дуже ніжний і солодкий, вершково-ванільний, майже десертний.",
     "occasions": [
@@ -150,7 +150,7 @@
     "description": "Кава з шоколадом і молочною пінкою.",
     "volume": "300 мл",
     "price": 115,
-    "image": "img/coffee3.webp",
+    "image": "img/coffee3.png",
     "alt": "Мокко у KavaLab",
     "taste": "Кава з шоколадом: солодкий, насичений, із какао-післясмаком.",
     "occasions": [
@@ -168,7 +168,7 @@
     "description": "Лате з домашнім карамельним сиропом.",
     "volume": "350 мл",
     "price": 125,
-    "image": "img/coffee1.webp",
+    "image": "img/coffee1.png",
     "alt": "Карамельне лате у KavaLab",
     "taste": "Солодкий і карамельний. М'яке молоко пом'якшує кавову гіркоту.",
     "occasions": [
